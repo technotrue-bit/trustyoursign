@@ -17,6 +17,9 @@ The map of the product is `docs/architecture/2026-09-11-architecture-map-and-ris
 | New `src/**/*.test.ts` missing from the test list | Named in both `package.json` scripts `test` and `test:app` (#185). | `scripts/npm-test-script.test.mjs` |
 | Saved chart writing replaced when positions refresh | `mergeSavedSky` keeps the saved headline, why, and body when the fresh prose is empty (#188). | `src/lib/chart/session/open-saved.ts` |
 | Sky-code picture shared with the page link | The picture is shared alone. Do not put the link on the same share. | `src/lib/sky-code.test.ts` |
+| Unused `eslint-disable` left in the tree | `reportUnusedDisableDirectives: "error"`; test fails if ESLint reports any leftover | `eslint.config.mjs`, `scripts/type-hygiene.test.mjs` |
+| Explicit `any` in authored `src/` | Count ratchet (ceiling 0, excluding `*.gen.ts`); raise only in a reviewed PR | `scripts/type-hygiene.test.mjs` |
+| `@ts-expect-error` on Vite plugin imports | `tsc -p tsconfig.node.json` types `vite.config.ts`; plugins have `.d.ts` next to the `.mjs` | `tsconfig.node.json`, `scripts/*-plugin.d.ts`, `scripts/type-hygiene.test.mjs` |
 
 Judgment a check cannot see, also recorded as risk R4 in the architecture map: do not add a second way into a sign, and do not retune ENTER / dwell / portal timing without a rendered before/after.
 

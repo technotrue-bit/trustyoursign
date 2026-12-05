@@ -8,6 +8,11 @@ import tseslint from "typescript-eslint";
 /** Flat ESLint config for the TanStack Start app-builder template. */
 export default tseslint.config(
   {
+    linterOptions: {
+      reportUnusedDisableDirectives: "error",
+    },
+  },
+  {
     ignores: [
       "dist/**",
       ".output/**",

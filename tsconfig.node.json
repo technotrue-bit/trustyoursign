@@ -1,0 +1,17 @@
+{
+  // Vite config imports unannotated .mjs plugins. Types come from sibling
+  // .d.ts files; checkJs would re-typecheck those implementations as implicit any.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
+    "types": ["node", "vite/client"]
+  },
+  "include": ["vite.config.ts"]
+}
