@@ -71,10 +71,8 @@ function installBrowserStubs(): { storage: Storage; cookies: CookieJar } {
 }
 
 afterEach(() => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  delete (globalThis as any).window;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  delete (globalThis as any).document;
+  Reflect.deleteProperty(globalThis, "window");
+  Reflect.deleteProperty(globalThis, "document");
 });
 
 describe("passkey-local evidence", () => {
