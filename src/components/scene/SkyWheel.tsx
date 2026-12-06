@@ -180,7 +180,6 @@ function EclipticRings() {
 
 function WheelLines() {
   const nat = useNativity();
-  if (!nat) return null;
   const selection = useSessionSelection();
   const hovered = useSessionHovered();
   const focus =
@@ -190,6 +189,7 @@ function WheelLines() {
   const lifeRef = useContext(WheelLifeCtx);
 
   const structure = useMemo(() => {
+    if (!nat) return [] as Seg[];
     const segs: Seg[] = [];
     for (const c of nat.houses) {
       const [x1, z1] = lonToXZ(c.lon, INNER, nat.angles);
@@ -215,6 +215,7 @@ function WheelLines() {
   }, [nat]);
 
   const aspects = useMemo(() => {
+    if (!nat) return [] as AspectSeg[];
     const segs: AspectSeg[] = [];
     for (const asp of nat.aspects) {
       const pa = nat.planetById[asp.a];
@@ -236,6 +237,8 @@ function WheelLines() {
     return segs;
   }, [nat]);
 
+  if (!nat) return null;
+
   return (
     <>
       <ThinSegments segments={structure} />
@@ -246,8 +249,8 @@ function WheelLines() {
 
 function WheelLabels() {
   const nat = useNativity();
-  if (!nat) return null;
   const selected = useSessionSelection();
+  if (!nat) return null;
   return (
     <group>
       {nat.houses.map((c) => {

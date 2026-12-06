@@ -52,7 +52,8 @@ export function AccountSettingsPanel({ onBack, onClose }: AccountSettingsPanelPr
   const owner = user ? isSiteOwner(user) : false;
   // Same people who already see owner chrome: the account-page check, or the
   // server verdict behind the Owner menu (Your Sky’s). Visitors see neither.
-  const showAdmin = owner || useOwnerVerdict(user?.id) === true;
+  const ownerVerdict = useOwnerVerdict(user?.id);
+  const showAdmin = owner || ownerVerdict === true;
 
   if (view === "email") {
     return (

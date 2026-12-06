@@ -64,13 +64,6 @@ function register(url: string, tex: CanvasTexture) {
   set.add(tex);
 }
 
-function unregister(url: string, tex: CanvasTexture) {
-  const set = texturesByUrl.get(url);
-  if (!set) return;
-  set.delete(tex);
-  if (set.size === 0) texturesByUrl.delete(url);
-}
-
 function rasterAll(id: SignId) {
   const set = texturesByUrl.get(SIGN_ART[id]);
   if (!set) return;

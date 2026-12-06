@@ -100,6 +100,7 @@ export function useCurrentUserState(): CurrentUserState {
   if (!authEnabled) {
     return { user: DEV_USER, isPending: false, isReadFailed: false, refetchSession: () => {} };
   }
+  /* eslint-disable react-hooks/rules-of-hooks -- authEnabled is a module-level constant fixed at load */
   const { data, isPending, isRefetching, error, refetch } = authClient.useSession();
   // `refetch` is a fresh identity on most renders. Hold it in a ref so the sticky
   // retry effect below cannot re-schedule itself every render — that turned the
@@ -142,6 +143,7 @@ export function useCurrentUserState(): CurrentUserState {
       for (const id of timers) window.clearTimeout(id);
     };
   }, [resolved.shouldRefetch, resolved.user, resolved.isReadFailed]);
+  /* eslint-enable react-hooks/rules-of-hooks */
 
   return {
     user: resolved.user,

@@ -115,7 +115,7 @@ export function SkyGuide() {
     if (!target || !beat) return;
     target.classList.add("sky-guide-glow");
     return () => target.classList.remove("sky-guide-glow");
-  }, [target, beat?.id]);
+  }, [target, beat]);
 
   if (!beat) return null;
 

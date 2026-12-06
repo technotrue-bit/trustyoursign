@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- also exports dashBetween for wheel ticks */
 import { useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import { BufferAttribute, BufferGeometry, Color, LineBasicMaterial, LineSegments } from "three";

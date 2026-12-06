@@ -55,6 +55,7 @@ export function SignStrip() {
   const lastScroll = useRef({ left: 0, at: 0 });
   const rushRef = useRef(0);
   const rushRaf = useRef(0);
+  const noteRushFromScrollRef = useRef<(el: HTMLElement) => void>(() => {});
   const [rushing, setRushing] = useState(false);
 
   const paintRush = (next: number) => {
@@ -109,6 +110,7 @@ export function SignStrip() {
     }
     lastScroll.current = { left, at: now };
   };
+  noteRushFromScrollRef.current = noteRushFromScroll;
 
   const centerItem = (index: number, smooth: boolean) => {
     const scroller = scrollerRef.current;
@@ -144,7 +146,7 @@ export function SignStrip() {
         el.scrollLeft += e.deltaY;
       }
       e.stopPropagation();
-      noteRushFromScroll(el);
+      noteRushFromScrollRef.current(el);
     };
     const onUp = () => {
       hands.current = false;

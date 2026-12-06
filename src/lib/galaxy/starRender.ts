@@ -286,7 +286,7 @@ export function fillStationCloud(
   count: number,
 ) {
   const n = count;
-  const { bodyN, spiralN, haloN, shootN, haloTotal } = splitCloud(n);
+  const { bodyN, spiralN, haloN, haloTotal } = splitCloud(n);
   const sign = new Float32Array(n * 3);
   const scat = new Float32Array(n * 3);
   const mag = new Float32Array(n);

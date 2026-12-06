@@ -57,7 +57,7 @@ async function oneRun(page, profile) {
     performance.getEntriesByType("resource").reduce((acc, e) => acc + (e.transferSize || 0), 0),
   );
 
-  const trace = await client.send("Tracing.start", {
+  await client.send("Tracing.start", {
     categories: ["devtools.timeline", "disabled-by-default-v8.cpu_profiler"],
     options: "sampling",
     transferMode: "ReturnAsStream",

@@ -45,8 +45,7 @@ export function ChakraBody({ active }: { active: boolean }) {
 
 function ChakraOrb({ id }: { id: ChakraId }) {
   const nat = useNativity();
-  if (!nat) return null;
-  const chakra = nat.chakraById[id];
+  const chakra = nat?.chakraById[id];
   const glow = useRef<Mesh>(null);
   const ring = useRef<Mesh>(null);
   const selection = useSessionSelection();
@@ -56,7 +55,7 @@ function ChakraOrb({ id }: { id: ChakraId }) {
     (selection?.kind === "chakra" && selection.id === id) ||
     (hovered?.kind === "chakra" && hovered.id === id);
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     if (!chakra) return;
     const d = Math.min(delta, 0.1);
     const t = galaxyTravel.shaderTime;
@@ -120,8 +119,7 @@ export function GatePortals({ active }: { active: boolean }) {
 
 function GatePortal({ id, x }: { id: GateId; x: number }) {
   const nat = useNativity();
-  if (!nat) return null;
-  const gate = nat.gates.find((g) => g.id === id);
+  const gate = nat?.gates.find((g) => g.id === id);
   const glow = useRef<Mesh>(null);
   const selection = useSessionSelection();
   const hovered = useSessionHovered();
@@ -136,7 +134,7 @@ function GatePortal({ id, x }: { id: GateId; x: number }) {
     (hovered?.kind === "gate" && hovered.id === id);
   const color = colors[id];
 
-  useFrame((state) => {
+  useFrame(() => {
     if (!glow.current) return;
     const t = galaxyTravel.shaderTime;
     const o = (active ? 0.28 : 0.1) + Math.sin(t * 1.2 + x) * 0.04;
@@ -179,17 +177,18 @@ function GatePortal({ id, x }: { id: GateId; x: number }) {
 
 export function DecisionMachine({ active }: { active: boolean }) {
   const nat = useNativity();
-  if (!nat) return null;
-  const venus = nat.planetById.venus;
-  if (!venus || nat.steps.length === 0) return null;
-  const [vx, vz] = lonToXZ(venus.lon, 0, nat.angles);
-  const count = nat.steps.length;
+  const count = nat?.steps.length ?? 0;
   const nodes = useMemo(() => {
+    if (!nat) return [];
     return nat.steps.map((step, i) => {
       const a = (i / count) * Math.PI * 2 - Math.PI / 2;
       return { step, x: Math.cos(a) * 3.2, z: Math.sin(a) * 3.2 };
     });
-  }, [nat.steps, count]);
+  }, [nat, count]);
+  if (!nat) return null;
+  const venus = nat.planetById.venus;
+  if (!venus || nat.steps.length === 0) return null;
+  const [vx, vz] = lonToXZ(venus.lon, 0, nat.angles);
 
   const points = nodes.map((n) => [n.x, 0.05, n.z] as [number, number, number]);
   points.push(points[0]!);
@@ -248,7 +247,7 @@ function MachineNode({
     (selection?.kind === "step" && selection.id === String(n)) ||
     (hovered?.kind === "step" && hovered.id === String(n));
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     const d = Math.min(delta, 0.1);
     if (!glow.current) return;
     const t = active ? 1.25 : 1;

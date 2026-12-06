@@ -1,7 +1,6 @@
 import type { BetterAuthPlugin } from "better-auth";
 import { createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
 import {
-  parseSetCookieHeader,
   setRequestCookie,
   setSessionCookie,
 } from "better-auth/cookies";

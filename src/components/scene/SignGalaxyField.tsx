@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- also exports pointLocalOffset for the camera */
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import {
@@ -8,12 +9,11 @@ import {
   Group,
   LineBasicMaterial,
   PointsMaterial,
-  ShaderMaterial,
   Sprite,
   SpriteMaterial,
   Vector3,
 } from "three";
-import { getSignGalaxy, GALAXY_SPAN, type SignGalaxy } from "@/lib/galaxy/signGalaxy";
+import { getSignGalaxy, type SignGalaxy } from "@/lib/galaxy/signGalaxy";
 import {
   CORE_LOCAL_SIZE,
   coreOpacity,
@@ -34,7 +34,7 @@ import { fieldFrame, getFigureMatch, landingRoll, landingShift, rotatedPoint } f
 import { buildFlightDust, dustOpacity, makeDustMaterial } from "@/lib/galaxy/flightDust";
 import { starSpikeSprite, starSprite } from "@/lib/galaxy/starSprite";
 import { galaxyTravel, prefersReducedMotion, seekGalaxyPoint } from "@/lib/galaxy/travel";
-import { PLATE_WIDE, type TempleSign } from "@/lib/galaxy/temple";
+import { type TempleSign } from "@/lib/galaxy/temple";
 import { isSmallGpu } from "@/lib/gpu";
 
 function noopRaycast() {

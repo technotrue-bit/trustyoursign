@@ -73,6 +73,7 @@ export function useSignExploreAccess(
       };
       return [summary, ...prev.filter((c) => c.id !== savedId)];
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- listed session fields; object identity would retrigger
   }, [
     userId,
     session?.savedId,

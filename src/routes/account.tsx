@@ -114,7 +114,7 @@ function Account() {
     load();
     void acceptLegal().catch(() => undefined);
     if (owner) void claimSite().catch(() => undefined);
-  }, [userId, owner]);
+  }, [userId, owner, user?.role]);
 
   useEffect(() => {
     setHash(window.location.hash.replace(/^#/, ""));
@@ -415,6 +415,7 @@ function PasskeySection({
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount-only availability probe
   }, []);
 
   if (!enabled) return null;
