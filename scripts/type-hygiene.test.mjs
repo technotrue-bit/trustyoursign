@@ -102,6 +102,30 @@ test("no unused eslint-disable directives", () => {
   assert.deepEqual(unused, [], unused.join("\n"));
 });
 
+test("npm lint and CI run full eslint with zero warnings", () => {
+  const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+  assert.match(
+    pkg.scripts.lint,
+    /^eslint \. --max-warnings 0$/,
+    "npm run lint must be eslint . --max-warnings 0 so warnings cannot slip in",
+  );
+  const yml = readFileSync(join(ROOT, ".github/workflows/ci.yml"), "utf8");
+  assert.match(yml, /run: npm run lint\n/, "CI must run npm run lint");
+});
+
+test("eslint-disable directives in authored src carry a reason", () => {
+  const missing = [];
+  for (const rel of authoredSrcFiles()) {
+    const lines = readFileSync(join(ROOT, rel), "utf8").split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (!line.includes("eslint-disable")) continue;
+      if (!/--/.test(line)) missing.push(`${rel}:${i + 1}`);
+    }
+  }
+  assert.deepEqual(missing, [], `eslint-disable without a -- reason:\n${missing.join("\n")}`);
+});
+
 test("authored src explicit any stays at or below the ceiling", () => {
   const files = authoredSrcFiles();
   assert.ok(files.length > 0, "expected src TypeScript files");

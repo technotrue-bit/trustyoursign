@@ -20,6 +20,8 @@ export default tseslint.config(
       ".nitro/**",
       "node_modules/**",
       "src/routeTree.gen.ts",
+      // Owner-owned Turnstile widget. Do not lint or edit it in this pass.
+      "src/components/TurnstileWidget.tsx",
     ],
   },
   js.configs.recommended,

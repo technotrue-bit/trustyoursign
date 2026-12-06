@@ -327,7 +327,7 @@ function measurePlatePlan(signId: SignId, vol: SignVolume | null): PlatePlan | n
 export function GalaxyIntro() {
   const { gl, scene } = useThree();
   const [sky, setSky] = useState(false);
-  const [rest, setRest] = useState(false);
+  const [, setRest] = useState(false);
   useEffect(() => {
     bootIntro();
     galaxyTravel.birth = 1;
@@ -448,7 +448,7 @@ function Dust() {
     [tex, geo],
   );
   const calm = useRef(1);
-  useFrame(({ clock }, dt) => {
+  useFrame((_state, dt) => {
     const mesh = points.current;
     if (!mesh) return;
     const rush = exploringSign() ? 0 : Math.min(1, Math.abs(galaxyTravel.vel) / MAX_FLY_T);
@@ -503,7 +503,7 @@ function BirthNebula() {
     },
     [tex, geo, mat],
   );
-  useFrame(({ clock }) => {
+  useFrame(() => {
     const mesh = points.current;
     if (!mesh) return;
     const assemble = uAssemble();

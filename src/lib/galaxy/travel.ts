@@ -63,24 +63,14 @@ const FLY_T = 0.22;
 export const STATION_GAP_T = 1 / (STATION_N - 1);
 /** Top corridor speed in travel t per second. */
 export const MAX_FLY_T = MAX_FLY * FLY_T;
-/** World units along −Z per t. Signs sit farther apart so the burst can read. */
-const SPACING = 50;
 /** Sign sits this far ahead of its station. You still fly through it while its name is up. */
 const GATE = 0.55;
 /** Hands off: dwell, then walk to the next sign. */
 const AUTO_SIGN = 7;
-/** Animal holds until this along. */
-const MORPH_FAR = 0.92;
-/** Glyph is complete by this along — middle of the remaining approach. */
-const MORPH_NEAR = 0.42;
 /** Stars are still out in the field. */
 const GATHER_FAR = 2.55;
 /** Stars have locked into the picture. */
 const GATHER_LOCK = 1.12;
-/** Land this far before the station so the ram is still a ram. */
-const SEEK_ARRIVE = 0.55;
-/** Cruise this far past the station so the explosion finishes, then the glyph passes. */
-const SEEK_THROUGH = 0.34;
 /** Never skip more than ~2 frames of birth, even after a load hitch. */
 const BIRTH_DT_CAP = 0.032;
 /** Strip click: fly straight to the sign without station-hopping. Base, per sign crossed, cap. */
@@ -820,12 +810,6 @@ export function setExploreStarsUnlocked(unlocked: boolean) {
   galaxyTravel.starsUnlocked = Boolean(unlocked);
 }
 
-function consumeClaimPrompt() {
-  if (!galaxyTravel.claimPrompt) return false;
-  galaxyTravel.claimPrompt = false;
-  return true;
-}
-
 export function seekGalaxyPoint(pointIndex: number) {
   if (!insideSignGalaxy() || galaxyTravel.exploreSignIndex == null) return false;
   const galaxy = getSignGalaxy(CONSTELLATIONS[galaxyTravel.exploreSignIndex]!.id);
@@ -1445,7 +1429,7 @@ function bankWheel(dir: 1 | -1, px: number) {
   }
 }
 
-export function applyWheel(deltaY: number, deltaX = 0, deltaMode = 0) {
+export function applyWheel(deltaY: number, _deltaX = 0, deltaMode = 0) {
   if (introPlaying()) {
     if (introCanSkip()) skipIntro();
     return;
@@ -1976,10 +1960,6 @@ export function aimedIndex(t = galaxyTravel.t) {
   return stationFromT(t);
 }
 
-function nextSignIndex(t: number) {
-  return Math.min(11, stationFromT(t) + 1);
-}
-
 /** True while a jump is still playing animal → burst → glyph. */
 export function stepPlayUntil(t: number) {
   const dest = galaxyTravel.playUntil;
@@ -2173,23 +2153,6 @@ export function gateForm(along: number, index?: number, t?: number) {
   if (along > 0.04) return 1;
   if (along > -0.62) return smooth01((along + 0.62) / 0.66);
   return 0;
-}
-
-/** 0 = animal constellation, 1 = glyph. Completes mid-approach so you fly through the symbol. */
-function signMorph(along: number) {
-  if (prefersReducedMotion()) return along < 0.9 ? 1 : 0;
-  if (along >= MORPH_FAR) return 0;
-  if (along <= MORPH_NEAR) return 1;
-  return smooth01((MORPH_FAR - along) / (MORPH_FAR - MORPH_NEAR));
-}
-
-/** Soft cosmic pulse at the heart of the morph — cream, not neon. */
-function morphBurst(along: number) {
-  if (prefersReducedMotion()) return 0;
-  if (along > MORPH_FAR || along < MORPH_NEAR) return 0;
-  const mid = (MORPH_FAR + MORPH_NEAR) * 0.5;
-  const x = (along - mid) / 0.14;
-  return Math.exp(-(x * x));
 }
 
 /** 0 = still among the field stars, 1 = locked into the picture. Staggered so they arrive from every side. */

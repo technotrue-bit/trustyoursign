@@ -6,7 +6,7 @@
  * Dev server on 8080. Writes mp4/png under outDir.
  */
 import { execFileSync } from "node:child_process";
-import { mkdir, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
 
@@ -127,50 +127,6 @@ async function wheelSeries(page, events) {
     return at;
   }, events);
   await page.waitForTimeout(total + 80);
-}
-
-async function recordVideo(page, context, name, durationMs, setup) {
-  const rawDir = join(outDir, `${name}-raw`);
-  await rm(rawDir, { recursive: true, force: true });
-  await mkdir(rawDir, { recursive: true });
-  const vidPage = await context.newPage();
-  await vidPage.goto(page.url(), { waitUntil: "domcontentloaded" }).catch(() => {});
-  await vidPage.close().catch(() => {});
-  const recCtx = await browser.newContext({
-    viewport: page.viewportSize() ?? { width: 1280, height: 720 },
-    recordVideo: { dir: rawDir, size: page.viewportSize() ?? { width: 1280, height: 720 } },
-  });
-  const rec = await recCtx.newPage();
-  await rec.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
-  await ready(rec, ["aries", "gemini", "pisces"]);
-  if (setup) await setup(rec);
-  await rec.waitForTimeout(durationMs);
-  await recCtx.close();
-  const [webm] = (await readdir(rawDir)).filter((f) => f.endsWith(".webm"));
-  const mp4 = join(outDir, `${name}.mp4`);
-  if (webm) {
-    execFileSync("ffmpeg", [
-      "-y",
-      "-loglevel",
-      "error",
-      "-i",
-      join(rawDir, webm),
-      "-t",
-      String(durationMs / 1000),
-      "-c:v",
-      "libx264",
-      "-pix_fmt",
-      "yuv420p",
-      "-crf",
-      "20",
-      "-movflags",
-      "+faststart",
-      mp4,
-    ]);
-  }
-  await rm(rawDir, { recursive: true, force: true });
-  const bytes = webm ? (await stat(mp4)).size : 0;
-  return { path: mp4, bytes };
 }
 
 async function desktopSignVideo(signId) {

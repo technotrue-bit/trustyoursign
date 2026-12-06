@@ -45,6 +45,12 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      # Full eslint, including react-hooks and unused vars. Warnings fail the
+      # job (`--max-warnings 0`) so new lint cannot slip in the way it did
+      # after #217, when only unused-disable / `any` were gated.
+      - name: Lint
+        run: npm run lint
+
       # `npm test` runs scripts/**/*.test.mjs (unquoted so Node receives the
       # glob on Windows, where npm does not strip quotes or expand globs) and
       # the app unit list. Both are blocking.

@@ -1,6 +1,5 @@
 import { tickOpeningProfile } from "./openingProfile";
 import { useGalaxy } from "./store";
-import { prefersReducedMotion } from "./travel";
 
 export const INTRO_KEY = "templeIntroSeen";
 export const INTRO_FULL = 6.8;

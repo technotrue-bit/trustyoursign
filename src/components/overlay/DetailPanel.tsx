@@ -424,9 +424,9 @@ function ListPanel({
 
 function SkyIndex() {
   const nat = useNativity();
-  if (!nat) return null;
   const session = useSession();
   const select = useSessionStore((s) => s.select);
+  if (!nat) return null;
   const mains: PlanetId[] = [
     "sun",
     "moon",
@@ -492,8 +492,8 @@ function SkyIndex() {
 
 function BodyIndex() {
   const nat = useNativity();
-  if (!nat) return null;
   const select = useSessionStore((s) => s.select);
+  if (!nat) return null;
   return (
     <ListPanel kicker="The body" title="Seven centers. One chart.">
       <ul className="space-y-1">
@@ -516,8 +516,8 @@ function BodyIndex() {
 
 function GatesIndex() {
   const nat = useNativity();
-  if (!nat) return null;
   const select = useSessionStore((s) => s.select);
+  if (!nat) return null;
   return (
     <ListPanel kicker="The three gates" title="What you are, in one cut.">
       <ul className="space-y-1">
@@ -541,8 +541,8 @@ function GatesIndex() {
 
 function MachineIndex() {
   const nat = useNativity();
-  if (!nat) return null;
   const select = useSessionStore((s) => s.select);
+  if (!nat) return null;
   return (
     <ListPanel kicker="The machine" title={nat.machineTitle}>
       <ul className="space-y-1">
@@ -568,8 +568,8 @@ function MachineIndex() {
 
 function ReadingsIndex() {
   const nat = useNativity();
-  if (!nat) return null;
   const select = useSessionStore((s) => s.select);
+  if (!nat) return null;
   return (
     <ListPanel kicker="Readings" title={nat.readingsTitle}>
       <ul className="space-y-1">
@@ -591,8 +591,8 @@ function ReadingsIndex() {
 
 function BonesPanel() {
   const nat = useNativity();
-  if (!nat) return null;
   const session = useSession();
+  if (!nat) return null;
   return (
     <ChartSheet label="the bones" wide>
       <Kicker>The bones</Kicker>

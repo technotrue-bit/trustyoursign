@@ -168,12 +168,14 @@ export function AskPanel() {
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- session identity, not object identity
   }, [askId, user?.id, isPending]);
 
   useEffect(() => {
     if (!about) return;
     setDraft(about.ask);
     inputRef.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- prompt key, not the about object
   }, [about?.key]);
 
   useEffect(() => {
